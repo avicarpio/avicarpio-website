@@ -57,8 +57,8 @@ export const log: LogEntry[] = [
     ],
     tech: ["Three.js", "WebGL", "JavaScript", "Blender", "Python", "Cloudflare Pages"],
     links: [
-      { label: "Launch the FX350", href: "https://feisar.pages.dev" },
-      { label: "Look inside it", href: "https://feisar.pages.dev/#anatomy" },
+      { label: "Launch the FX350", href: "https://feisar.avicarpio.com" },
+      { label: "Look inside it", href: "https://feisar.avicarpio.com/#anatomy" },
     ],
     color: "#ffcc00",
     size: "lead",

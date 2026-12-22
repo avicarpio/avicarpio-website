@@ -650,7 +650,7 @@ export default function Page() {
 
       <SiteFooter
         links={[
-          { label: "FEISAR", href: "https://feisar.pages.dev" },
+          { label: "FEISAR", href: "https://feisar.avicarpio.com" },
           { label: "oncodata.info", href: "https://oncodata.info" },
           { label: "Coming Games", href: "/cominggames" },
           { label: "LinkedIn", href: LINKEDIN_URL },
