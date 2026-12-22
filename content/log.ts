@@ -4,11 +4,20 @@
  *
  * - date: "YYYY-MM" (or "YYYY-MM-DD"), when it went out
  * - kind: a short label for what it is
- * - color: the project's own accent, used for its dot and highlights
- * - media: a cover image, or a short muted loop with a poster, shown on featured entries
- * - featured: shown large, with its media
+ * - color: the project's own accent: its dot, its bullets and, while it is on screen, the accent of the À in the header
+ * - size: "lead" for the few that matter most, "small" for a compact row; normal when left out
+ * - media: a cover image, or a short muted loop with a poster. Width and height keep the page from jumping
+ * - thumb: the small picture for the index at the top of the page (480 x 330)
+ * - art: a drawing for a project with no picture (components/log-art.tsx), used in both places
  */
+import type { ArtName } from "@/components/log-art"
+
 export type LogLink = { label: string; href: string }
+
+export type LogMedia = { alt: string; width: number; height: number } & (
+  | { image: string }
+  | { video: string; poster: string }
+)
 
 export type LogEntry = {
   slug: string
@@ -21,17 +30,47 @@ export type LogEntry = {
   tech: string[]
   links: LogLink[]
   color: string
-  media?: { image?: string; video?: string; poster?: string; alt: string }
+  size?: "lead" | "small"
+  media?: LogMedia
+  thumb?: string
+  art?: ArtName
   icon?: string
   /** who covered it: a name, or a name with a link */
   press?: (string | LogLink)[]
-  stars?: number
-  featured?: boolean
 }
 
 const gh = (repo: string) => `https://github.com/avicarpio/${repo}`
 
 export const log: LogEntry[] = [
+  {
+    slug: "feisar",
+    date: "2026-12",
+    kind: "Fan site",
+    title: "FEISAR",
+    tagline: "A Wipeout racing team, as if it were real",
+    summary:
+      "An unofficial fan site that treats FEISAR, the European team from the Wipeout games, as a real agency selling its anti-gravity racing craft. Launch the FX350, take it apart and look at its sixteen systems, see which of twelve cities builds each part, and compare eleven craft from 2048 to 2207. The craft is based on a CC BY 4.0 model by Nobby76. Made with Claude Code as a pair programmer.",
+    highlights: [
+      "The machinery under the skin is 3D geometry built in JavaScript",
+      "Nine full-screen scenes, moved through by wheel, swipe or keyboard",
+      "Still pictures take over when 3D can't load",
+    ],
+    tech: ["Three.js", "WebGL", "JavaScript", "Blender", "Python", "Cloudflare Pages"],
+    links: [
+      { label: "Launch the FX350", href: "https://feisar.pages.dev" },
+      { label: "Look inside it", href: "https://feisar.pages.dev/#anatomy" },
+    ],
+    color: "#ffcc00",
+    size: "lead",
+    media: {
+      video: "/log/feisar/loop.mp4",
+      poster: "/log/feisar/poster.webp",
+      width: 1120,
+      height: 630,
+      alt: "FEISAR: the blue and yellow FX350 races down its deck and out through a gate of twelve stars, which land on a map of Europe",
+    },
+    thumb: "/log/feisar/thumb.webp",
+  },
   {
     slug: "oncodata",
     date: "2026-10",
@@ -54,13 +93,15 @@ export const log: LogEntry[] = [
       },
     ],
     color: "#6aa8ff",
+    size: "lead",
     media: {
       video: "/log/oncodata/loop.mp4",
       poster: "/log/oncodata/poster.webp",
-      image: "/log/oncodata/cover.webp",
+      width: 1280,
+      height: 720,
       alt: "oncodata: the five most common cancers as bars of dots, with the deaths lit in orange",
     },
-    featured: true,
+    thumb: "/log/oncodata/thumb.webp",
   },
   {
     slug: "coming-games",
@@ -79,12 +120,15 @@ export const log: LogEntry[] = [
       },
     ],
     color: "#ff5b6e",
-    icon: "/cominggames/icon-v2.png",
+    size: "lead",
+    icon: "/cominggames/icon-240.webp",
     media: {
-      image: "/cominggames/feature-graphic-v2.png",
-      alt: "Coming Games feature graphic",
+      image: "/cominggames/feature-graphic.webp",
+      width: 1024,
+      height: 500,
+      alt: "Coming Games: 'Never miss a release day' beside two phones showing upcoming games",
     },
-    featured: true,
+    thumb: "/cominggames/thumb.webp",
   },
   {
     slug: "war-is-a-racket",
@@ -106,9 +150,11 @@ export const log: LogEntry[] = [
     color: "#ef5a4a",
     media: {
       image: "/log/war-is-a-racket/cover.webp",
+      width: 1280,
+      height: 720,
       alt: "War is a racket: an old pickup truck driving through a ruined, dimly lit city",
     },
-    featured: true,
+    thumb: "/log/war-is-a-racket/thumb.webp",
   },
   {
     slug: "brickgodot",
@@ -117,10 +163,12 @@ export const log: LogEntry[] = [
     title: "BrickGodot",
     tagline: "An idle brick-breaker",
     summary:
-      "A polished idle brick-breaker built in Godot 4, with procedural levels, exponential difficulty, custom shaders and a mobile-first design.",
+      "Built in Godot 4, with procedural levels, exponential difficulty, custom shaders and a mobile-first design.",
     tech: ["Godot 4", "GDScript", "GLSL"],
     links: [{ label: "GitHub", href: gh("BrickGodot") }],
     color: "#7dd3a8",
+    size: "small",
+    art: "bricks",
   },
   {
     slug: "plants-vs-jordis",
@@ -138,9 +186,11 @@ export const log: LogEntry[] = [
     color: "#e5484d",
     media: {
       image: "/log/plants-vs-jordis/cover.webp",
+      width: 1280,
+      height: 910,
       alt: "Plants vs Jordis: the Dragon farmer by a field of flower pots",
     },
-    featured: true,
+    thumb: "/log/plants-vs-jordis/thumb.webp",
   },
   {
     slug: "metal-hellsinger",
@@ -149,11 +199,10 @@ export const log: LogEntry[] = [
     title: "Metal: Hellsinger music mod",
     tagline: "The first song mod for the game",
     summary:
-      "Reverse-engineered the game's FMOD Studio audio banks to swap the Stygia level track for Sweet Home Alabama, synced to the rhythm-scoring engine, before any public modding tools existed.",
+      "Reverse-engineered the game's FMOD Studio audio banks to swap the Stygia level track for Sweet Home Alabama, before any public modding tools existed.",
     highlights: [
-      "The first music mod for the game, anywhere",
       "Custom audio injected into the proprietary .bank format",
-      "Plays with the beat-matching score, not just as background music",
+      "Synced with the beat the game scores you on",
     ],
     press: [
       {
@@ -162,18 +211,21 @@ export const log: LogEntry[] = [
       },
       "TheGamer",
       {
-        label: "Reddit",
-        href: "https://www.reddit.com/r/MetalHellsinger/comments/xhoo6t/sweet_home_alabama_mod_download/",
-      },
-      {
         label: "the game's official X account",
         href: "https://x.com/MetalHellsinger/status/1571833815663869952",
       },
     ],
     tech: ["FMOD Studio", "Reverse engineering"],
-    links: [{ label: "GitHub", href: gh("Metal_Hellsinger_Mod_SweetHome") }],
+    links: [
+      {
+        label: "See it on Reddit",
+        href: "https://www.reddit.com/r/MetalHellsinger/comments/xhoo6t/sweet_home_alabama_mod_download/",
+      },
+      { label: "GitHub", href: gh("Metal_Hellsinger_Mod_SweetHome") },
+    ],
     color: "#a78bfa",
-    stars: 2,
+    size: "lead",
+    art: "waveform",
   },
   {
     slug: "vacunacio-bot",
@@ -185,24 +237,25 @@ export const log: LogEntry[] = [
       "Released at the peak of the COVID-19 vaccination rollout in Catalonia: a bot that filled the official CatSalut form for you, through five or six levels of nested Shadow DOM, and stopped at the SMS step, saving people hours.",
     tech: ["Node.js", "Puppeteer"],
     links: [{ label: "GitHub", href: gh("Vacunacio-CatalunyaBOT") }],
-    color: "#fb7185",
-    stars: 5,
+    color: "#f472b6",
+    art: "shadow",
   },
   {
     slug: "factorio-time-control",
     date: "2021-06",
     kind: "Game mod",
     title: "Factorio Time Control",
-    tagline: "21,000+ downloads",
+    tagline: "Speed the factory up, or slow it down",
     summary:
       "A mod on the official Factorio Mod Portal: keyboard shortcuts to change the game speed, with safe limits, six keyboard layouts and a reset on new games.",
+    highlights: ["22,000+ downloads", "Updated for Factorio 2.0 in 2026"],
     tech: ["Lua", "Factorio API"],
     links: [
       { label: "Mod Portal", href: "https://mods.factorio.com/mod/timeSpeed" },
       { label: "GitHub", href: gh("Factorio-Time-Control-Mod") },
     ],
-    color: "#fbbf24",
-    stars: 1,
+    color: "#ff9f43",
+    art: "belts",
   },
   {
     slug: "gameboy-island",
@@ -218,7 +271,8 @@ export const log: LogEntry[] = [
       { label: "GitHub", href: gh("Gameboy-Project-Island") },
     ],
     color: "#a3e635",
-    stars: 1,
+    size: "small",
+    art: "island",
   },
   {
     slug: "blind-fish",
@@ -233,9 +287,11 @@ export const log: LogEntry[] = [
     color: "#d4d4d8",
     media: {
       image: "/log/blind-fish/cover.webp",
+      width: 1280,
+      height: 720,
       alt: "Blind Fish: a pixel-art figure in a dark, black and white 3D room",
     },
-    featured: true,
+    thumb: "/log/blind-fish/thumb.webp",
   },
   {
     slug: "niot",
@@ -250,22 +306,25 @@ export const log: LogEntry[] = [
     color: "#f2c94c",
     media: {
       image: "/log/niot/cover.webp",
+      width: 613,
+      height: 345,
       alt: "NIOT: the title over a low-poly Earth",
     },
-    featured: true,
+    thumb: "/log/niot/thumb.webp",
   },
   {
     slug: "blackjack",
     date: "2020-03",
-    kind: "Game engine",
+    kind: "Game",
     title: "Blackjack",
-    tagline: "A complete game engine in Java",
+    tagline: "From scratch in Java, with a betting simulator",
     summary:
-      "Blackjack from scratch: the full strategy table, soft-17 dealer rules, recursive splits, and a 100-round simulator to test the Martingale betting strategy.",
+      "The full strategy table, soft-17 dealer rules, recursive splits, and a 100-round simulator to test the Martingale betting strategy.",
     tech: ["Java", "OOP", "Algorithms"],
     links: [{ label: "GitHub", href: gh("Blackjack") }],
     color: "#38bdf8",
-    stars: 2,
+    size: "small",
+    art: "cards",
   },
 ]
 

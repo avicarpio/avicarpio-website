@@ -23,6 +23,8 @@ export function Phone({
       <img
         src={src}
         alt={alt}
+        width={720}
+        height={1513}
         loading={priority ? "eager" : "lazy"}
         decoding="async"
         className="block h-auto w-full rounded-[2.1rem]"

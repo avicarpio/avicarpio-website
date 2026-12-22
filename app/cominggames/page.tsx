@@ -1,4 +1,5 @@
 import type { Metadata } from "next"
+import { Outfit } from "next/font/google"
 import Link from "next/link"
 import {
   ArrowLeft,
@@ -22,12 +23,21 @@ import { SiteNav } from "@/components/site/nav"
 import { Phone } from "@/components/site/phone"
 import { PlayButton } from "@/components/site/play-button"
 import { SectionHeading } from "@/components/site/section-heading"
+import { EmailLink } from "@/components/site/email-link"
+import { COMING_GAMES_EMAIL } from "@/content/site"
+
+const outfit = Outfit({ subsets: ["latin"], variable: "--font-outfit" })
 
 export const metadata: Metadata = {
-  title: "Coming Games — Never miss a release day",
+  title: { absolute: "Coming Games: release dates and reminders for upcoming games (Android)" },
+  alternates: { canonical: "/cominggames/" },
   description:
     "Every upcoming game on PlayStation, Xbox, Nintendo and PC, with reminders a week before, the day before and on launch day. Now on Google Play.",
   openGraph: {
+    siteName: "avicarpio.com",
+    type: "website",
+    locale: "en_US",
+    url: "/cominggames/",
     title: "Coming Games — Never miss a release day",
     description:
       "Every upcoming game, with reminders on launch day. Now on Google Play.",
@@ -154,7 +164,11 @@ const extras = [
   {
     icon: Languages,
     title: "4 languages",
-    text: "English, Català, Español and 中文.",
+    text: (
+      <>
+        English, <span lang="ca">Català</span>, <span lang="es">Español</span> and <span lang="zh-Hans">中文</span>.
+      </>
+    ),
   },
   {
     icon: Moon,
@@ -170,11 +184,17 @@ const premium = [
   "Steam wishlist import",
 ]
 
-const gallery = [1, 2, 3, 4, 5].map((n) => `/cominggames/store/${n}.webp`)
+const gallery = [
+  "Grid of upcoming games with release dates, platforms and a hype filter",
+  "A game's page with its release date and a Remind me button",
+  "Watchlist with three reminders and the days left until the next one",
+  "Search results by name",
+  "This week's releases, with one marked as out today",
+].map((alt, i) => ({ src: `/cominggames/store/${i + 1}.webp`, alt }))
 
 export default function ComingGamesPage() {
   return (
-    <div className="relative isolate flex min-h-svh w-full flex-col items-center overflow-x-clip bg-[var(--brand-night)] text-white">
+    <div className={`${outfit.variable} relative isolate flex min-h-svh w-full flex-col items-center overflow-x-clip bg-[var(--brand-night)] font-sans text-white`}>
       <Backdrop />
 
       <SiteNav
@@ -189,7 +209,9 @@ export default function ComingGamesPage() {
             </Link>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src="/cominggames/icon-v2.png"
+              src="/cominggames/icon-240.webp"
+                  width={240}
+                  height={240}
               alt=""
               className="h-8 w-8 rounded-[0.6rem]"
             />
@@ -273,11 +295,13 @@ export default function ComingGamesPage() {
               <div className="flex items-center gap-3 rounded-2xl border border-white/10 bg-[#1b1c27]/90 p-3.5 shadow-2xl backdrop-blur-xl">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
-                  src="/cominggames/icon-v2.png"
+                  src="/cominggames/icon-240.webp"
+                  width={240}
+                  height={240}
                   alt=""
                   className="h-10 w-10 shrink-0 rounded-xl"
                 />
-                <div className="min-w-0 text-left">
+                <div className="min-w-0 flex-1 text-left">
                   <p className="flex items-center justify-between text-xs text-white/50">
                     Coming Games <span>now</span>
                   </p>
@@ -293,8 +317,8 @@ export default function ComingGamesPage() {
 
         {/* Platforms */}
         <section className="w-full border-y border-white/10 bg-white/[0.02]">
-          <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-center gap-x-10 gap-y-3 px-6 py-6 text-sm font-semibold tracking-wide text-white/45 uppercase">
-            <span className="text-white/30 normal-case">Releases for</span>
+          <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-center gap-x-10 gap-y-3 px-6 py-6 text-sm font-semibold tracking-wide text-white/60 uppercase">
+            <span className="text-white/60 normal-case">Releases for</span>
             {platforms.map((p) => (
               <span key={p}>{p}</span>
             ))}
@@ -327,7 +351,7 @@ export default function ComingGamesPage() {
                       <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-[var(--brand-pink)] to-[var(--brand-purple)] shadow-lg">
                         <Icon className="h-6 w-6" />
                       </div>
-                      <span className="text-5xl font-extrabold text-white/[0.06]">
+                      <span aria-hidden className="text-5xl font-extrabold text-white/[0.08]">
                         0{i + 1}
                       </span>
                     </div>
@@ -426,12 +450,14 @@ export default function ComingGamesPage() {
             {/* Centered when it fits, scrollable from the first image when it doesn't */}
             <div className="mt-14 snap-x snap-mandatory overflow-x-auto pb-6 [scrollbar-width:thin]">
               <div className="mx-auto flex w-max gap-5 px-6">
-                {gallery.map((src, i) => (
+                {gallery.map(({ src, alt }) => (
                   // eslint-disable-next-line @next/next/no-img-element
                   <img
                     key={src}
                     src={src}
-                    alt={`Coming Games screenshot ${i + 1}`}
+                    alt={alt}
+                    width={720}
+                    height={1280}
                     loading="lazy"
                     className="h-[28rem] w-auto shrink-0 snap-center rounded-3xl border border-white/10 shadow-2xl sm:h-[34rem]"
                   />
@@ -485,14 +511,16 @@ export default function ComingGamesPage() {
               <div className="relative flex flex-col items-center gap-6">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
-                  src="/cominggames/icon-v2.png"
+                  src="/cominggames/icon-240.webp"
+                  width={240}
+                  height={240}
                   alt="Coming Games icon"
                   className="h-20 w-20 rounded-[1.4rem] shadow-2xl ring-4 ring-white/20"
                 />
                 <h2 className="max-w-2xl text-4xl font-extrabold tracking-tight text-balance sm:text-5xl">
                   Be ready for every launch day.
                 </h2>
-                <p className="max-w-lg text-lg text-white/80">
+                <p className="max-w-lg text-lg text-white">
                   Download Coming Games for free and start following the games
                   you can&apos;t wait for.
                 </p>
@@ -506,9 +534,9 @@ export default function ComingGamesPage() {
       <SiteFooter
         links={[
           { label: "Press kit", href: "/cominggames/press-kit.zip" },
-          { label: "Contact", href: "mailto:avicarpio@gmail.com" },
           { label: "avicarpio.com", href: "/" },
         ]}
+        extra={<EmailLink email={COMING_GAMES_EMAIL} label="Contact" className="py-1.5 transition-colors hover:text-white" />}
       />
     </div>
   )
