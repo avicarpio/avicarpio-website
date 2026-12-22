@@ -49,7 +49,7 @@ export const log: LogEntry[] = [
     title: "FEISAR",
     tagline: "A Wipeout racing team, as if it were real",
     summary:
-      "An unofficial fan site that treats FEISAR, the European team from the Wipeout games, as a real agency selling its anti-gravity racing craft. Launch the FX350, take it apart and look at its sixteen systems, see which of twelve cities builds each part, and compare eleven craft from 2048 to 2207. The craft is based on a CC BY 4.0 model by Nobby76. Made with Claude Code as a pair programmer.",
+      "An unofficial fan site that treats FEISAR, the European team from the Wipeout games, as a real agency selling its anti-gravity racing craft. Launch the FX350, take it apart and look at its sixteen systems, see which of twelve cities builds each part, and compare eleven craft from 2048 to 2207. The craft is based on a CC BY 4.0 model by Nobby76.",
     highlights: [
       "The machinery under the skin is 3D geometry built in JavaScript",
       "Nine full-screen scenes, moved through by wheel, swipe or keyboard",
@@ -78,7 +78,7 @@ export const log: LogEntry[] = [
     title: "oncodata.info",
     tagline: "The world's cancer statistics, explained for everyone",
     summary:
-      "140 scroll-driven, animated stories built only on official figures: GLOBOCAN (WHO), SEER (US National Cancer Institute), cancer registries, ClinicalTrials.gov and NIH. Every major cancer, the rare ones and their types, in English, Spanish and Catalan. Made with nurse Yaiza Richarte Muñoz, and with Claude Code as a pair programmer.",
+      "140 scroll-driven, animated stories built only on official figures: GLOBOCAN (WHO), SEER (US National Cancer Institute), cancer registries, ClinicalTrials.gov and NIH. Every major cancer, the rare ones and their types, in English, Spanish and Catalan. Made with nurse Yaiza Richarte Muñoz.",
     highlights: [
       "Every sentence is written from the data, and checked in three languages",
       "A GitHub Action refreshes every number from its source each month",
