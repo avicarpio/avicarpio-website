@@ -3,7 +3,7 @@
 import { useEffect } from "react"
 import { markSvg } from "@/lib/mark"
 
-/** The project in the middle of the screen lends its colour to the site (--now): the accent of the À in the header, and in the icon of the tab. */
+/** The project in the middle of the screen lends its colour to the site (--now): the accent of the À in the header, and the solid half of the icon in the tab. */
 export function NowColor() {
   useEffect(() => {
     const root = document.documentElement
